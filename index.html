@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Tool</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><a href="../">← All tools</a><img src="favicon.svg" alt="" width="22" height="22">Compare Tool</div>
+  <span data-theme-slot></span>
+</header>
+<main>
+  <nav class="chips" id="modes">
+    <button type="button" data-mode="text">Text</button>
+    <button type="button" data-mode="image">Images</button>
+    <button type="button" data-mode="doc">Documents</button>
+    <button type="button" data-mode="excel">Excel</button>
+    <button type="button" data-mode="folder">Folders</button>
+  </nav>
+
+  <div class="bar" id="textOptions">
+    <label>View <select id="view"><option value="split">Side by side</option><option value="unified">Unified</option></select></label>
+    <label>Highlight <select id="precision"><option value="word">Words</option><option value="char">Characters</option></select></label>
+    <label><input type="checkbox" id="collapse"> Hide unchanged</label>
+    <label><input type="checkbox" id="trim"> Ignore space at line ends</label>
+    <label><input type="checkbox" id="spaces"> Ignore all spaces</label>
+    <label><input type="checkbox" id="caseless"> Ignore capital letters</label>
+    <label><input type="checkbox" id="blank"> Ignore blank lines</label>
+  </div>
+
+  <section data-mode="text">
+    <div class="two">
+      <div class="pane">
+        <div class="panehead"><b>Original text</b><label class="link">Open file<input type="file" id="leftFile" hidden></label></div>
+        <textarea id="left" spellcheck="false" placeholder="Paste or drop the original text here"></textarea>
+      </div>
+      <div class="pane">
+        <div class="panehead"><b>Changed text</b><label class="link">Open file<input type="file" id="rightFile" hidden></label></div>
+        <textarea id="right" spellcheck="false" placeholder="Paste or drop the changed text here"></textarea>
+      </div>
+    </div>
+    <div class="bar actions">
+      <button type="button" class="primary" id="compare">Find difference</button>
+      <button type="button" id="swap">⇄ Swap</button>
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="example">Try example</button>
+    </div>
+    <div id="textResult"></div>
+  </section>
+
+  <section data-mode="image" hidden>
+    <div class="two">
+      <div class="drop" id="imageA"><b>Original image</b><small>Drop here or click · JPG, PNG, WebP, GIF, SVG</small></div>
+      <div class="drop" id="imageB"><b>Changed image</b><small>Drop here or click · JPG, PNG, WebP, GIF, SVG</small></div>
+    </div>
+    <div class="bar">
+      <label>View <select id="imageView"><option value="highlight">Highlight changes</option><option value="side">Side by side</option><option value="slider">Slider</option><option value="fade">Fade</option><option value="flicker">Flicker</option><option value="subtract">Subtract</option></select></label>
+      <label>Ignore small changes <input type="range" id="tolerance" min="0" max="100" value="10"></label>
+      <label><input type="checkbox" id="fit"> Stretch to the same size</label>
+    </div>
+    <div id="imageResult"></div>
+  </section>
+
+  <section data-mode="doc" hidden>
+    <div class="two">
+      <div class="drop" id="docA"><b>Original document</b><small>PDF, Word (.docx), PowerPoint (.pptx), text</small></div>
+      <div class="drop" id="docB"><b>Changed document</b><small>PDF, Word (.docx), PowerPoint (.pptx), text</small></div>
+    </div>
+    <div class="bar">
+      <label>Compare <select id="docView"><option value="text">Text</option><option value="pages">Page images (PDF)</option></select></label>
+    </div>
+    <div id="docResult"></div>
+  </section>
+
+  <section data-mode="excel" hidden>
+    <div class="two">
+      <div class="drop" id="excelA"><b>Original sheet</b><small>.xlsx, .xlsm, .csv, .tsv</small></div>
+      <div class="drop" id="excelB"><b>Changed sheet</b><small>.xlsx, .xlsm, .csv, .tsv</small></div>
+    </div>
+    <div class="bar">
+      <label>View <select id="excelView"><option value="table">Table</option><option value="lines">Line by line</option></select></label>
+      <label>Match rows <select id="rowMatch"><option value="smart">Smart (finds inserted rows)</option><option value="position">By row number</option></select></label>
+      <label><input type="checkbox" id="onlyChanged"> Changed rows only</label>
+    </div>
+    <div id="excelResult"></div>
+  </section>
+
+  <section data-mode="folder" hidden>
+    <div class="two">
+      <label class="drop" id="folderA"><b>Original folder</b><small>Click to choose a folder</small><span class="filename"></span><input type="file" id="folderAInput" webkitdirectory hidden></label>
+      <label class="drop" id="folderB"><b>Changed folder</b><small>Click to choose a folder</small><span class="filename"></span><input type="file" id="folderBInput" webkitdirectory hidden></label>
+    </div>
+    <div class="bar"><label><input type="checkbox" id="showSame"> Show unchanged files</label></div>
+    <p class="note">The browser may ask you to confirm an "upload". Nothing is uploaded; the files are only read on your device.</p>
+    <div id="folderResult"></div>
+  </section>
+
+  <p class="note">Everything is compared inside your browser. Your text and files are never sent anywhere.</p>
+</main>
+<script src="core.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
