@@ -1,5 +1,5 @@
 {
-  "name": "Compare Tool",
+  "name": "Diff Checker",
   "description": "Find differences in text, images, PDF, Excel and folders.",
   "icon": "favicon.svg"
 }
