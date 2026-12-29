@@ -1,10 +1,11 @@
 # Diff Checker
 
-**Live (test site):** <https://tools.infy.click/Diff-Checker/>
+**Live (test site):** <https://tools.infy.click/Diff-Checker/> · [How to use it](https://tools.infy.click/help.html#Diff-Checker)
 
-A tool for tools.infy.click. Finds differences between text, images, documents
+Finds differences between text, images, documents
 (PDF, DOCX, PPTX), spreadsheets (XLSX, CSV) and folders. Everything runs in the
-browser; nothing is uploaded. Upload this folder to `htdocs/Diff-Checker/`.
+browser; nothing is uploaded. Part of
+[Jugaad Box](https://github.com/santoshkrsah/Jugaad-Box). Upload this folder to `htdocs/Diff-Checker/`.
 
 ## Screenshots
 
